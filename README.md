@@ -71,6 +71,9 @@ public Kaggle archive, retrains in the runner and tests again. A failed
 download, checksum mismatch or failed test blocks the update. The runner's
 temporary model does not overwrite the repository.
 
+The four tests cover the form and health endpoint, both example predictions,
+score limits, and rejection of missing, extra or duplicate inputs.
+
 The free Render configuration in `render.yaml` supports the same Flask and
 Gunicorn service as the included Procfile. Connect the Render GitHub App to
 this repository and create a Blueprint on main. Review the free plan before
