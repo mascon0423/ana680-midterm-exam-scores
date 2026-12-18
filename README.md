@@ -1,5 +1,9 @@
 # ANA 680 midterm — Exam score classifier
 
+[Open the live application](https://ana680-midterm-exam-scores-mi0z.onrender.com) · [GitHub Actions](https://github.com/mascon0423/ana680-midterm-exam-scores/actions)
+
+Allow about a minute for the free service to wake after inactivity.
+
 This Flask demonstration predicts the five coded labels in the Kaggle
 `race/ethnicity` column using only math, reading and writing scores.
 Use hypothetical scores. These labels do not identify a person's ethnicity.
