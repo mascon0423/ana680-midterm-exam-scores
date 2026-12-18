@@ -3,6 +3,7 @@
 [Open the live application](https://ana680-midterm-exam-scores-mi0z.onrender.com) · [GitHub Actions](https://github.com/mascon0423/ana680-midterm-exam-scores/actions)
 
 Allow about a minute for the free service to wake after inactivity.
+[Check service health](https://ana680-midterm-exam-scores-mi0z.onrender.com/health) to confirm the app is responding.
 
 This Flask demonstration predicts the five coded labels in the Kaggle
 `race/ethnicity` column using only math, reading and writing scores.
