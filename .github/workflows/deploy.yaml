@@ -1,0 +1,39 @@
+name: Test and retrain exam classifier
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ana680-midterm-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the submitted application
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check the release model and Flask routes
+        run: python -m unittest -v
+      - name: Reproduce training from Kaggle and test the rebuilt model
+        run: |
+          curl -fsSL --retry 3 --max-time 60 https://www.kaggle.com/api/v1/datasets/download/spscientist/students-performance-in-exams -o exams.zip
+          unzip -p exams.zip StudentsPerformance.csv > StudentsPerformance.csv
+          python train.py
+          python -m unittest -v

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam score classifier | ANA 680</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header><strong>ANA 680</strong> Midterm experiment</header>
+  <h1>Exam score classifier</h1>
+  <p>Try three hypothetical scores to see which dataset label the model predicts. Use whole numbers from 0 to 100.</p>
+  <p class="notice">The dataset codes race/ethnicity as groups A–E. Exam scores cannot reliably identify a person's ethnicity. Use fictional examples only.</p>
+  <form method="post">
+    <div class="scores">
+    {% for field in fields %}
+      <label>{{ field|capitalize }}
+        <input type="number" required min="0" max="100" step="1" name="{{ field }}" value="{{ values[loop.index0] }}">
+      </label>
+    {% endfor %}
+    </div>
+    <button type="submit">Predict dataset label</button>
+    <a href="/">Reset</a>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% if prediction %}<p role="status">Predicted label <strong>{{ prediction|title }}</strong></p>{% endif %}
+  </form>
+  <section>
+    <h2>How well did it work?</h2>
+    <p>The model got 74 of 200 cases right (37%). Always choosing Group C got 64 right (32%). The model missed every Group A and Group B case in the test set.</p>
+  </section>
+  <footer>Multiclass logistic regression &nbsp; / &nbsp; <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams">Kaggle dataset</a></footer>
+</main>
+</body>
+</html>
