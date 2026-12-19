@@ -1,9 +1,9 @@
 # ANA 680 midterm — Exam score classifier
 
-[Open the live application](https://ana680-midterm-exam-scores-mi0z.onrender.com) · [GitHub Actions](https://github.com/mascon0423/ana680-midterm-exam-scores/actions)
+[Render application](https://ana680-midterm-exam-scores-mi0z.onrender.com) · [Vercel backup](https://ana680-midterm-exam-scores.vercel.app) · [GitHub Actions](https://github.com/mascon0423/ana680-midterm-exam-scores/actions)
 
-Allow about a minute for the free service to wake after inactivity.
-[Check service health](https://ana680-midterm-exam-scores-mi0z.onrender.com/health) to confirm the app is responding.
+The free Render service may take a minute to wake after inactivity. If it is unavailable, open the Vercel backup.
+[Check service health](https://ana680-midterm-exam-scores-mi0z.onrender.com/health) or [check the backup](https://ana680-midterm-exam-scores.vercel.app/health).
 
 This Flask demonstration predicts the five coded labels in the Kaggle
 `race/ethnicity` column using only math, reading and writing scores.
@@ -73,6 +73,11 @@ temporary model does not overwrite the repository.
 
 The four tests cover the form and health endpoint, both example predictions,
 score limits, and rejection of missing, extra or duplicate inputs.
+
+The course permits equivalent hosting services. Render runs the Flask app
+with Gunicorn. Vercel serves the same Flask routes and saved pipeline as a
+Python function. Both provide public HTTPS access without requiring an account
+to test the form. The same examples and input limits apply to both URLs.
 
 The free Render configuration in `render.yaml` supports the same Flask and
 Gunicorn service as the included Procfile. Connect the Render GitHub App to
